@@ -1,0 +1,42 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 266" width="1120" height="266" role="img" aria-labelledby="title desc">
+<title id="title">Minghe Li · Robot learning and manipulation</title>
+<desc id="desc">A robot arm reaches for a red cube, with dotted arcs showing its past motion.</desc>
+<defs>
+  <linearGradient id="sky" x2="1" y2=".35">
+    <stop stop-color="#091c2e"/><stop offset="1" stop-color="#12324a"/>
+  </linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.15" fill="#41637b"/>
+  </pattern>
+  <g id="bearing">
+    <circle r="21" fill="#10283c" stroke="#bbdaed" stroke-width="5"/>
+    <circle r="13" fill="#254b64"/><circle r="6" fill="#68e6ca"/>
+  </g>
+</defs>
+<rect width="1120" height="266" rx="17" fill="url(#sky)"/>
+<rect x="568" y="12" width="532" height="242" fill="url(#dots)" opacity=".6"/>
+<g font-family="Segoe UI,Helvetica,Arial,sans-serif">
+  <path d="M47 53H85" stroke="#64e4c4" stroke-width="4"/>
+  <text x="102" y="59" font-size="17" font-weight="600" fill="#76eed7" letter-spacing="3">EMBODIED INTELLIGENCE</text>
+  <text x="43" y="148" font-size="79" font-weight="700" fill="#f1f7ff" letter-spacing="-2.5">Minghe Li</text>
+  <text x="47" y="211" font-size="28" fill="#c9dce9">Robot learning and manipulation</text>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M606 222H1063M637 233h395" stroke="#41637b" stroke-width="2"/>
+  <path d="M648 203Q635 66 765 46Q867 31 946 111" stroke="#52819b" stroke-width="1.6" stroke-dasharray="3 9"/>
+  <path d="M649 199Q703 92 784 181" stroke="#61d7c3" stroke-width="2.5" stroke-dasharray="4 8"/>
+  <path d="M972 184L870 58L770 104L770 134" stroke="#2a5872" stroke-width="43"/>
+  <path d="M972 184L870 58L770 104L770 134" stroke="#d4e8f2" stroke-width="33"/>
+  <path d="M972 184L870 58L770 104" stroke="#719bbb" stroke-width="10"/>
+  <path d="M944 186h55l10 25h-76Z" stroke="#b5d5e7" stroke-width="4" fill="#315672"/>
+  <path d="M918 216h106" stroke="#b5d5e7" stroke-width="10"/>
+  <path d="M750 150l-15 15v26m55-41 15 15v26" stroke="#cfebfb" stroke-width="9"/>
+  <path d="M735 183v10m70-10v10" stroke="#64e4c4" stroke-width="9"/>
+</g>
+<use xlink:href="#bearing" x="972" y="179"/><use xlink:href="#bearing" x="870" y="58"/><use xlink:href="#bearing" x="770" y="104"/>
+<rect x="740" y="133" width="60" height="22" rx="6" fill="#477492"/>
+<rect x="751" y="141" width="38" height="5" rx="2" fill="#6df2cc"/>
+<rect x="750" y="178" width="40" height="42" rx="4" fill="#ff7763"/>
+<path d="M755 183h30" stroke="#ffb19c" stroke-width="4"/>
+<g fill="#64e4c4"><circle cx="649" cy="199" r="5"/><circle cx="704" cy="148" r="4"/></g>
+</svg>
