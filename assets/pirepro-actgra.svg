@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 294" width="1120" height="294" role="img" aria-labelledby="title desc">
+  <title id="title">PiRepro VLM training on two RTX 3090 GPUs</title>
+  <desc id="desc">Dense AdamW versus the ActGRA hybrid. Mean step time fell from 31.016 to 16.738 seconds. Peak allocated memory per GPU fell from 20.792 to 14.298 GiB.</desc>
+  <rect width="1120" height="294" rx="16" fill="#0D2032"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="32" y="41" fill="#EEF5FA" font-weight="600" font-size="23">PiRepro  /  2 × RTX 3090</text>
+    <rect x="646" y="25" width="17" height="17" fill="#83AED4" rx="3"/>
+    <text x="674" y="41" fill="#E3EEF9" font-size="21">Dense AdamW</text>
+    <rect x="877" y="25" width="17" height="17" fill="#64E4C4" rx="3"/>
+    <text x="905" y="41" fill="#E3EEF9" font-size="21">ActGRA hybrid</text>
+    <path d="M32 64 H1088 M560 86 V265" stroke="#375269" stroke-width="1.5"/>
+    <g transform="translate(32 0)">
+      <text y="107" fill="#DEEBF5" font-size="24" font-weight="600">Mean step time</text>
+      <text y="158" fill="#64E4C4" font-size="41" font-weight="700">46.0% shorter</text>
+      <rect y="185" width="332" height="22" rx="4" fill="#83AED4"/>
+      <rect y="231" width="179.17" height="22" rx="4" fill="#64E4C4"/>
+      <text x="352" y="204" font-size="23" fill="#E3EEF9">31.016 s</text>
+      <text x="199.17" y="250" font-size="23" fill="#E3EEF9">16.738 s</text>
+    </g>
+    <g transform="translate(594 0)">
+      <text y="107" fill="#DEEBF5" font-size="24" font-weight="600">Peak allocated memory per GPU</text>
+      <text y="158" fill="#64E4C4" font-size="41" font-weight="700">31.2% lower</text>
+      <rect y="185" width="332" height="22" rx="4" fill="#83AED4"/>
+      <rect y="231" width="228.31" height="22" rx="4" fill="#64E4C4"/>
+      <text x="352" y="204" font-size="23" fill="#E3EEF9">20.792 GiB</text>
+      <text x="248.31" y="250" font-size="23" fill="#E3EEF9">14.298 GiB</text>
+    </g>
+  </g>
+</svg>

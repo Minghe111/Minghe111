@@ -14,6 +14,16 @@ I built a review tool that links each claim to camera frames and checks which fa
 
 [Run the example](https://github.com/Minghe111/rmbench-memory-labeling#try-it-locally) · [View the annotations](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/examples/semantic-review.json) · [Download MP4](https://github.com/Minghe111/rmbench-memory-labeling/raw/refs/heads/main/assets/memory-timeline.mp4)
 
+## Efficient VLM training · PiRepro and EffectRelay
+
+I integrated **ActGRA** into both projects to reduce the memory and compute cost of training vision–language models. In **PiRepro**, I projected gradients for 126 Gemma weight matrices into rank-128 subspaces and synchronized the compressed gradients across GPUs. I used FSDP2 to shard the remaining parameters.
+
+![PiRepro versus dense AdamW. Mean step time fell 46.0% from 31.016 to 16.738 seconds. Peak allocated memory per GPU fell 31.2% from 20.792 to 14.298 GiB.](assets/pirepro-actgra.svg)
+
+*PiRepro benchmark · Both runs started from the same weights and followed the same sampling schedule. I averaged step time over updates 2–20 and measured peak PyTorch memory allocation across both GPUs over all 20 updates.*
+
+In **EffectRelay**, I reused ActGRA to train a single VLM on memory, subtask, action and spatial targets. With ActGRA enabled throughout, I reduced the number of auxiliary samples while keeping 32 action windows per update. On one RTX 5090, this cut step time from **18.16 to 9.45 seconds** (48% shorter).
+
 ## Research and engineering
 
 - **Instruction following** · I worked on semantic retrieval and action conditioning to help manipulation policies follow differently worded instructions. *Manuscript submitted.*
@@ -22,6 +32,6 @@ I built a review tool that links each claim to camera frames and checks which fa
 
 ## Tools I use
 
-**Learning** · Python, PyTorch, JAX, openpi, LoRA<br>
+**Learning** · Python, PyTorch, JAX, openpi, LoRA, ActGRA, FSDP2<br>
 **Simulation and data** · MuJoCo, SAPIEN, RoboTwin, LIBERO, HDF5<br>
 **Teleoperation** · My forks of [XRoboToolkit Python bindings](https://github.com/Minghe111/XRoboToolkit-PC-Service-Pybind) and [teleoperation examples](https://github.com/Minghe111/XRoboToolkit-Teleop-Sample-Python) from [XR-Robotics](https://github.com/XR-Robotics)
