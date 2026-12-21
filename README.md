@@ -1,4 +1,4 @@
-![Minghe Li — Robot learning and manipulation](assets/robot-learning.svg)
+![Minghe Li — RealMan dual-arm robot, lab workspace and bottle handling](assets/realman-lab.jpg)
 
 I'm a master's student in Robotics Science and Engineering at **Northeastern University, China**. I studied Automation at Jiangsu University of Science and Technology, where I got my start in embedded systems and motor control.
 
@@ -6,13 +6,11 @@ I'm a master's student in Robotics Science and Engineering at **Northeastern Uni
 
 ## Featured project · [RMBench Memory Labeling](https://github.com/Minghe111/rmbench-memory-labeling)
 
-A robot presses a button, then returns a block to its original mat. The current image can show where the block **is**. To put it back, the robot needs to know where it **started**.
+A robot moves a block to the center of a table, presses a button and returns the block to its original mat. At the button press, the camera shows where the block is. Which mat did it come from?
 
-[![Synthetic animation of two grippers and the lifetimes of six memory facts](https://raw.githubusercontent.com/Minghe111/rmbench-memory-labeling/main/assets/memory-timeline.gif)](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/assets/memory-timeline.mp4)
+I built a tool that links each memory claim to the camera frames that support it and checks which facts appear in training samples.
 
-I built a review tool that links each claim to camera frames and checks which facts reach training samples. The animation illustrates a synthetic example from the repository.
-
-[Run the example](https://github.com/Minghe111/rmbench-memory-labeling#try-it-locally) · [View the annotations](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/examples/semantic-review.json) · [Download MP4](https://github.com/Minghe111/rmbench-memory-labeling/raw/refs/heads/main/assets/memory-timeline.mp4)
+[Run the example](https://github.com/Minghe111/rmbench-memory-labeling#try-it-locally) · [View the annotations](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/examples/semantic-review.json)
 
 ## Efficient VLM training · PiRepro and EffectRelay
 
