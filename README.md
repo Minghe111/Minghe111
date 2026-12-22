@@ -14,13 +14,15 @@ I built a tool that links each memory claim to the camera frames that support it
 
 ## Efficient VLM training · PiRepro and EffectRelay
 
-I integrated **ActGRA** into both projects to reduce the memory and compute cost of training vision–language models. In **PiRepro**, I projected gradients for 126 Gemma weight matrices into rank-128 subspaces and synchronized the compressed gradients across GPUs. I used FSDP2 to shard the remaining parameters.
+I adapted [PocketRL’s ActGRA](https://github.com/dualverse-ai/pocketrl) to train vision–language models in two robotics projects. **PiRepro** projects gradients for 126 Gemma matrices into rank-128 subspaces. In multi-GPU training, I synchronize the compressed gradients and shard the remaining parameters with FSDP2. **EffectRelay** uses ActGRA to train a shared VLM on memory, subtask, action and spatial targets.
 
-![PiRepro versus dense AdamW. Mean step time fell 46.0% from 31.016 to 16.738 seconds. Peak allocated memory per GPU fell 31.2% from 20.792 to 14.298 GiB.](assets/pirepro-actgra.svg)
+**π0.5 VLM on one RTX 5090.** I measured the cost of learning subtask text and FAST action tokens on [RMBench](https://huggingface.co/datasets/TianxingChen/RMBench/tree/5d8ff21038fba32ea549e9eee8497aaba9aab5cf). Across three paired runs, ActGRA saved **9.50 GiB of peak allocated memory (38.0%)**. Updates took **5.0% less time on average**, including basis refreshes.
 
-*PiRepro benchmark · Both runs started from the same weights and followed the same sampling schedule. I averaged step time over updates 2–20 and measured peak PyTorch memory allocation across both GPUs over all 20 updates.*
+[![Three paired PiRepro runs. AdamW and ActGRA used 25.03 and 15.53 GiB and averaged 447.7 and 425.4 ms per update.](assets/pi05-vlm-ce-5090.svg)](benchmark.md)
 
-In **EffectRelay**, I reused ActGRA to train a single VLM on memory, subtask, action and spatial targets. With ActGRA enabled throughout, I reduced the number of auxiliary samples while keeping 32 action windows per update. On one RTX 5090, this cut step time from **18.16 to 9.45 seconds** (48% shorter).
+A separate 312-update run per optimizer measured **37.9% lower peak memory**. After learning-rate warm-up, mean update time fell from **450.7 to 428.2 ms**. Refreshes still raised P95 latency.
+
+[Timing and held-out losses](benchmark.md) · [Recompute the results](verify_benchmark.py) · [Per-step data](assets/pi05-vlm-ce-5090-steps.csv)
 
 ## Research and engineering
 

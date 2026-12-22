@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 484" width="1120" height="484" role="img" aria-labelledby="t desc"><title id="t">PiRepro π0.5 VLM on RMBench, subtask and FAST action cross-entropy, one RTX 5090</title><desc id="desc">Dense AdamW and ActGRA hybrid. Peak memory in GiB 25.03 and 15.53. Average step time in milliseconds 447.7 and 425.4.</desc>
+<rect x="0" y="0" width="1120" height="484" rx="15" fill="#F5F8FB"/>
+<text x="32" y="46" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#132E42" text-anchor="start">π0.5 VLM  /  Subtask + FAST CE</text>
+<text x="1086" y="44" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#486073" text-anchor="end">1 × RTX 5090   ·   2.92B parameters   ·   BF16</text>
+<rect x="32" y="68" width="1056" height="1" rx="0" fill="#BBCCDB"/>
+<text x="32" y="111" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#486073" text-anchor="start">Optimizer</text>
+<text x="245" y="111" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#132E42" text-anchor="start">Peak allocated memory</text>
+<text x="690" y="111" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#132E42" text-anchor="start">Mean time per step</text>
+<text x="32" y="159" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#4E709C" text-anchor="start">Dense AdamW</text>
+<rect x="245" y="140" width="245" height="20" rx="3" fill="#DFE8F1"/>
+<rect x="245" y="140" width="192" height="20" rx="3" fill="#4E709C"/>
+<text x="505" y="158" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#4E709C" text-anchor="start">25.03 GiB</text>
+<rect x="690" y="140" width="245" height="20" rx="3" fill="#DFE8F1"/>
+<rect x="690" y="140" width="219" height="20" rx="3" fill="#4E709C"/>
+<text x="950" y="158" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#4E709C" text-anchor="start">447.7 ms</text>
+<text x="32" y="219" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#007B68" text-anchor="start">ActGRA hybrid</text>
+<rect x="245" y="200" width="245" height="20" rx="3" fill="#DFE8F1"/>
+<rect x="245" y="200" width="119" height="20" rx="3" fill="#007B68"/>
+<text x="505" y="218" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#007B68" text-anchor="start">15.53 GiB</text>
+<rect x="690" y="200" width="245" height="20" rx="3" fill="#DFE8F1"/>
+<rect x="690" y="200" width="208" height="20" rx="3" fill="#007B68"/>
+<text x="950" y="218" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#007B68" text-anchor="start">425.4 ms</text>
+<text x="245" y="273" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#007B68" text-anchor="start">38.0% less memory</text>
+<text x="690" y="273" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#007B68" text-anchor="start">5.0% shorter steps</text>
+<rect x="32" y="302" width="1056" height="1" rx="0" fill="#BBCCDB"/>
+<text x="32" y="345" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#486073" text-anchor="start">Mean step time by seed</text>
+<text x="318" y="344" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#486073" text-anchor="start">#42</text>
+<text x="378" y="345" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#4E709C" text-anchor="start">447</text>
+<text x="424" y="345" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#486073" text-anchor="start">/</text>
+<text x="441" y="345" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#007B68" text-anchor="start">425 ms</text>
+<text x="583" y="344" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#486073" text-anchor="start">#7</text>
+<text x="643" y="345" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#4E709C" text-anchor="start">448</text>
+<text x="689" y="345" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#486073" text-anchor="start">/</text>
+<text x="706" y="345" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#007B68" text-anchor="start">426 ms</text>
+<text x="848" y="344" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#486073" text-anchor="start">#101</text>
+<text x="908" y="345" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#4E709C" text-anchor="start">447</text>
+<text x="954" y="345" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#486073" text-anchor="start">/</text>
+<text x="971" y="345" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#007B68" text-anchor="start">425 ms</text>
+<text x="32" y="401" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#132E42" text-anchor="start">RMBench  ·  12 tasks  ·  1 paired sample per update  ·  8 warm-up + 48 timed updates per run</text>
+<text x="32" y="443" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#486073" text-anchor="start">PiRepro  ·  Cached inputs  ·  Rank 128  ·  Includes basis refresh every 8 updates  ·  No FM or memory loss</text>
+</svg>
