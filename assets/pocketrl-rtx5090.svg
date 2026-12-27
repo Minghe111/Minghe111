@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 504" width="1120" height="504" role="img" aria-labelledby="title desc"><title id="title">PocketRL training on one RTX 5090</title><desc id="desc">Qwen2.5-Math training hours, peak GiB and MATH-500 accuracy with standard error. 1.5B Dense 10.1 25.6 64.5 0.3. 1.5B LoGRA 8.8 27.4 69.2 0.4. 1.5B ActGRA 8.2 15.8 70 0.5. 7B LoGRA 12.3 31.3 77.6 0.4. 7B ActGRA 7.3 22.5 79.9 0.6</desc>
+<rect x="0" y="0" width="1120" height="504" rx="16" fill="#F6F9FC"/>
+<text x="30" y="45" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#142945" text-anchor="start">ActGRA in PocketRL</text>
+<text x="1090" y="43" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#465F78" text-anchor="end">Qwen2.5-Math    /    1 × RTX 5090</text>
+<rect x="30" y="66" width="1060" height="1" rx="0" fill="#BCCFDC"/>
+<text x="30" y="101" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#465F78" text-anchor="start">Method</text>
+<text x="200" y="101" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#465F78" text-anchor="start">Training time (h)</text>
+<text x="485" y="101" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#465F78" text-anchor="start">Peak VRAM (GiB)</text>
+<text x="776" y="101" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#465F78" text-anchor="start">MATH-500 (%)</text>
+<rect x="0" y="118" width="1120" height="35" rx="0" fill="#E4ECF4"/>
+<text x="30" y="142" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#142945" text-anchor="start">1.5B   /   700 updates</text>
+<rect x="0" y="293" width="1120" height="35" rx="0" fill="#E4ECF4"/>
+<text x="30" y="317" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#142945" text-anchor="start">7B   /   500 updates</text>
+<text x="30" y="181" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#142945" text-anchor="start">Dense</text>
+<rect x="200" y="165" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="200" y="165" width="142" height="16" rx="3" fill="#8D9EB3"/>
+<text x="395" y="181" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#142945" text-anchor="start">10.1</text>
+<rect x="485" y="165" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="485" y="165" width="146" height="16" rx="3" fill="#8D9EB3"/>
+<text x="680" y="181" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#142945" text-anchor="start">25.6</text>
+<rect x="776" y="165" width="178" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="776" y="165" width="115" height="16" rx="3" fill="#8D9EB3"/>
+<text x="966" y="181" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#142945" text-anchor="start">64.5 ± 0.3</text>
+<text x="30" y="224" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#142945" text-anchor="start">LoGRA</text>
+<rect x="200" y="208" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="200" y="208" width="124" height="16" rx="3" fill="#5378AF"/>
+<text x="395" y="224" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#142945" text-anchor="start">8.8</text>
+<rect x="485" y="208" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="485" y="208" width="157" height="16" rx="3" fill="#5378AF"/>
+<text x="680" y="224" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#142945" text-anchor="start">27.4</text>
+<rect x="776" y="208" width="178" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="776" y="208" width="123" height="16" rx="3" fill="#5378AF"/>
+<text x="966" y="224" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#142945" text-anchor="start">69.2 ± 0.4</text>
+<text x="30" y="267" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00796E" text-anchor="start">ActGRA</text>
+<rect x="200" y="251" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="200" y="251" width="115" height="16" rx="3" fill="#00796E"/>
+<text x="395" y="267" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00796E" text-anchor="start">8.2</text>
+<rect x="485" y="251" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="485" y="251" width="90" height="16" rx="3" fill="#00796E"/>
+<text x="680" y="267" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00796E" text-anchor="start">15.8</text>
+<rect x="776" y="251" width="178" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="776" y="251" width="125" height="16" rx="3" fill="#00796E"/>
+<text x="966" y="267" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00796E" text-anchor="start">70.0 ± 0.5</text>
+<text x="30" y="356" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#142945" text-anchor="start">LoGRA</text>
+<rect x="200" y="340" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="200" y="340" width="173" height="16" rx="3" fill="#5378AF"/>
+<text x="395" y="356" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#142945" text-anchor="start">12.3</text>
+<rect x="485" y="340" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="485" y="340" width="179" height="16" rx="3" fill="#5378AF"/>
+<text x="680" y="356" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#142945" text-anchor="start">31.3</text>
+<rect x="776" y="340" width="178" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="776" y="340" width="138" height="16" rx="3" fill="#5378AF"/>
+<text x="966" y="356" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#142945" text-anchor="start">77.6 ± 0.4</text>
+<text x="30" y="399" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00796E" text-anchor="start">ActGRA</text>
+<rect x="200" y="383" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="200" y="383" width="103" height="16" rx="3" fill="#00796E"/>
+<text x="395" y="399" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00796E" text-anchor="start">7.3</text>
+<rect x="485" y="383" width="183" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="485" y="383" width="129" height="16" rx="3" fill="#00796E"/>
+<text x="680" y="399" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00796E" text-anchor="start">22.5</text>
+<rect x="776" y="383" width="178" height="16" rx="3" fill="#DFE8F1"/>
+<rect x="776" y="383" width="142" height="16" rx="3" fill="#00796E"/>
+<text x="966" y="399" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00796E" text-anchor="start">79.9 ± 0.6</text>
+<rect x="30" y="427" width="1060" height="1" rx="0" fill="#BCCFDC"/>
+<text x="30" y="457" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#465F78" text-anchor="start">PocketRL  ·  Table 3   /   MATH-500 avg@8, mean ± SE over three seeds.</text>
+<text x="30" y="483" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#465F78" text-anchor="start">Only single-GPU runs are shown. The 7B dense run used two H100s.</text>
+</svg>
