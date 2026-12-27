@@ -1,14 +1,20 @@
 ![Minghe Li — RealMan dual-arm robot, lab workspace and bottle handling](assets/realman-lab.jpg)
 
+# Minghe Li · Robot learning and control
+
+I study how robots use language and memory to choose their next action. **When an object moves out of view, what does the robot need to remember to finish the task?**
+
 I'm a master's student in Robotics Science and Engineering at **Northeastern University, China**. I studied Automation at Jiangsu University of Science and Technology, where I got my start in embedded systems and motor control.
 
-**When a robot finishes one step, what should it remember for the next?** I work on vision–language–action (VLA) models, from the instructions they receive to the actions they execute.
+[Explore a three-camera rollout](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/assets/rmbench-rollout.mp4) · [Inspect training benchmarks](benchmark.md) · [Trace VR tracking packets](https://github.com/Minghe111/XRoboToolkit-PC-Service-Pybind)
 
 ## Featured project · [RMBench Memory Labeling](https://github.com/Minghe111/rmbench-memory-labeling)
 
 A robot moves a block to the center of a table, presses a button and returns the block to its original mat. At the button press, the camera shows where the block is. Which mat did it come from?
 
-I built a tool that links each memory claim to the camera frames that support it and checks which facts appear in training samples.
+I built a tool to trace each memory claim back to camera frames and forward to the samples used for training. Across **600 demonstrations on 12 tasks**, selecting frames around memory handoffs covered **9,058 of 9,058** text changes. Uniform sampling caught **3,136** with the same review budget.
+
+[Compare sampling methods](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/references/handoff-audit.md) · [Inspect a recorded handoff](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/examples/rollout-events.json)
 
 [Run the example](https://github.com/Minghe111/rmbench-memory-labeling#try-it-locally) · [View the annotations](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/examples/semantic-review.json)
 
@@ -30,8 +36,13 @@ A separate 312-update run per optimizer measured **37.9% lower peak memory**. Af
 - **Bimanual manipulation** · I set up a RealMan RM65-B simulation in RoboTwin with two five-finger hands and head and wrist cameras. I inspected 20 simulated grasp demonstrations to trace when contact led to a lift and when the object slipped.
 - **Closed-loop control** · I study how a robot can check the result of an action before moving on. In MuJoCo, I used a PiPER arm to test whether visual feedback could guide successive pushes toward a target.
 
+## Teleoperation tools
+
+When a robot stops following a headset, I first check whether new body packets are arriving or the client is reading a stale pose. My [Python binding changes](https://github.com/Minghe111/XRoboToolkit-PC-Service-Pybind) expose per-stream counters and timing for that check.
+
+[XRoboToolkit PC service](https://github.com/Minghe111/XRoboToolkit-PC-Service) · [Simulation examples](https://github.com/Minghe111/XRoboToolkit-Teleop-Sample-Python) · [MagicBot Z1 SDK](https://github.com/Minghe111/magicbot-z1_sdk)
+
 ## Tools I use
 
 **Learning** · Python, PyTorch, JAX, openpi, LoRA, ActGRA, FSDP2<br>
-**Simulation and data** · MuJoCo, SAPIEN, RoboTwin, LIBERO, HDF5<br>
-**Teleoperation** · My forks of [XRoboToolkit Python bindings](https://github.com/Minghe111/XRoboToolkit-PC-Service-Pybind) and [teleoperation examples](https://github.com/Minghe111/XRoboToolkit-Teleop-Sample-Python) from [XR-Robotics](https://github.com/XR-Robotics)
+**Simulation and data** · MuJoCo, SAPIEN, RoboTwin, LIBERO, HDF5
