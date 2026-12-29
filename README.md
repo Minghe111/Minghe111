@@ -24,7 +24,10 @@ I adapted [PocketRL’s ActGRA](https://github.com/dualverse-ai/pocketrl) to tra
 
 **π0.5 VLM on one RTX 5090.** I measured the cost of learning subtask text and FAST action tokens on [RMBench](https://huggingface.co/datasets/TianxingChen/RMBench/tree/5d8ff21038fba32ea549e9eee8497aaba9aab5cf). Across three paired runs, ActGRA saved **9.50 GiB of peak allocated memory (38.0%)**. Updates took **5.0% less time on average**, including basis refreshes.
 
-[![Three paired PiRepro runs. AdamW and ActGRA used 25.03 and 15.53 GiB and averaged 447.7 and 425.4 ms per update.](assets/pi05-vlm-ce-5090.svg)](benchmark.md)
+| Optimizer | Peak memory | Mean update |
+| :--- | ---: | ---: |
+| Dense AdamW | 25.03 GiB | 447.7 ms |
+| ActGRA hybrid | 15.53 GiB | 425.4 ms |
 
 A separate 312-update run per optimizer measured **37.9% lower peak memory**. After learning-rate warm-up, mean update time fell from **450.7 to 428.2 ms**. Refreshes still raised P95 latency.
 
