@@ -40,7 +40,7 @@ A separate 312-update run per optimizer measured **37.9% lower peak memory**. Af
 
 When a robot stops following a headset, I first check whether new body packets are arriving or the client is reading a stale pose. My [Python binding changes](https://github.com/Minghe111/XRoboToolkit-PC-Service-Pybind) expose per-stream counters and timing for that check.
 
-[XRoboToolkit PC service](https://github.com/Minghe111/XRoboToolkit-PC-Service) · [Simulation examples](https://github.com/Minghe111/XRoboToolkit-Teleop-Sample-Python) · [MagicBot Z1 SDK](https://github.com/Minghe111/magicbot-z1_sdk)
+Official resources · [XRoboToolkit PC service](https://github.com/XR-Robotics/XRoboToolkit-PC-Service) · [Simulation examples](https://github.com/XR-Robotics/XRoboToolkit-Teleop-Sample-Python) · [MagicBot Z1 SDK](https://github.com/MagiclabRobotics/magicbot-z1_sdk)
 
 ## Tools I use
 
