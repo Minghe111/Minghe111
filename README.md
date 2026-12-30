@@ -1,56 +1,59 @@
-<p><a href="assets/featured/rollouts.mp4"><img src="assets/realman-lab.jpg" width="100%" alt="Minghe Li · Northeastern University, China. RealMan robot and two views of our lab. Play the robotics reel."></a></p>
+<p><a href="https://minghe111.github.io/Minghe111/#rollouts"><img src="assets/realman-lab.jpg" width="100%" alt="Minghe Li. RealMan robot and two lab views. Open the robotics reel."></a></p>
 
-<p>I'm <strong>Minghe Li</strong>, a master's student in Robotics Science and Engineering at <strong>Northeastern University, China</strong>. I work on vision–language–action models and humanoid control.</p>
+<p>I'm <strong>Minghe Li</strong>, a master's student in Robotics Science and Engineering at <strong>Northeastern University, China</strong>. I study vision–language–action models and humanoid control.</p>
 
-<p><strong>How can a robot tell whether a button press worked once the button springs back?</strong> I study how robots use visual history and feedback to decide what to do next.</p>
+<p><strong>Did the button press work?</strong> Once the button springs back, a single image may not tell us. I study how robots use what they saw and did earlier to choose their next action.</p>
 
-<p><a href="assets/featured/rollouts.mp4"><strong>▶ Watch the 46-second reel</strong></a>　·　<a href="benchmark.md">Training benchmarks</a>　·　<a href="https://github.com/Minghe111?tab=repositories">Public repositories</a></p>
+<p><strong><a href="https://minghe111.github.io/Minghe111/#rollouts">▶ Watch the robotics reel · 46 s</a></strong><br>
+<a href="benchmark.md">Training benchmarks</a> · <a href="https://github.com/Minghe111?tab=repositories">Repositories</a></p>
 
 <h2>Selected work</h2>
 
-<h3>01　Streaming control for precision insertion · In progress</h3>
+<h3>01　Precision insertion</h3>
 
-<p>A plug can look aligned while its pins are still above the socket. I built a controller that processes new camera frames while the arm moves. I test when it releases the plug and whether it correctly reports success.</p>
+<p>A plug can look aligned while its pins are still above the socket. I test whether a controller that processes new frames during motion releases the plug at the right time and recognizes success. <em>In progress.</em></p>
 
-<p><a href="assets/featured/insertion.mp4"><img src="assets/featured/insertion.gif" width="100%" alt="A simulated PiPER arm seats a charger and opens its gripper. A synchronized close-up shows the pins entering the socket."></a></p>
+<p><a href="https://minghe111.github.io/Minghe111/#insertion"><img src="assets/portfolio/insertion.gif" width="100%" alt="A simulated PiPER arm inserts a charger. The close-up shows the pins entering the socket before the gripper opens."></a></p>
 
-<p><a href="assets/featured/insertion.mp4">▶ Watch the insertion</a> · PiPER in MuJoCo · Two views of one successful attempt</p>
+<p><a href="https://minghe111.github.io/Minghe111/#insertion">▶ Watch insertion · 10 s</a><br>PiPER in MuJoCo. Two views of one successful attempt.</p>
 
-<h3>02　Language-guided manipulation on a real robot</h3>
+<h3>02　Language-guided manipulation</h3>
 
 <blockquote>
-<p><em>Example instructions</em><br>“Pick up the cup and avoid the bowl.”<br>“Pick up the bowl and avoid the cup.”</p>
+<p>“Pick up the cup and avoid the bowl.”<br>“Pick up the bowl and avoid the cup.”</p>
 </blockquote>
 
-<p>I worked on how a compact robot policy retrieves related instructions and uses them to choose an action. On a physical robot, our team tested whether rephrasing a request preserved the action and swapping the objects changed it. <em>Manuscript submitted.</em></p>
+<p>On a real robot, our team tested whether a policy follows a rephrased request and switches targets when the objects trade roles. I worked on how the policy uses related instructions to choose an action. <em>Manuscript submitted.</em></p>
 
-<h3>03　MagicBot Z1 · Whole-body control and teleoperation</h3>
+<h3>03　MagicBot Z1</h3>
 
-<p>I captained a team from Northeastern University in the pentathlon at the <strong>2026 World Humanoid Robot Games</strong>. I integrated and tested the Z1 teleoperation system on hardware, coordinating arm motion with walking and working with teammates on VR input and video feedback.</p>
+<p>I captained Northeastern University’s pentathlon team at the <strong>2026 World Humanoid Robot Games</strong>. I integrated and tested teleoperation on the Z1, coordinating walking and arm motion with VR input and video feedback.</p>
 
-<p><a href="assets/featured/whole-body.mp4"><img src="assets/featured/whole-body.jpg" width="100%" alt="Two independent Z1 simulations. Falcon tracks wrist targets while walking on the left. The right view replays recorded PICO controller input."></a></p>
+<p><a href="https://minghe111.github.io/Minghe111/#whole-body"><img src="assets/portfolio/whole-body.gif" width="100%" alt="Two separate MuJoCo runs show Falcon walking and wrist tracking on the left and offline arm raises from recorded PICO positions on the right."></a></p>
 
-<p>In a separate MuJoCo study, wrist compensation and predictive collision avoidance reduced mean wrist tracking error by <strong>12.5%</strong> against the original Falcon controller. Error fell in <strong>114 of 120</strong> paired trials.</p>
+<p><a href="https://minghe111.github.io/Minghe111/#whole-body">▶ Watch both runs · 10 s</a><br>Separate simulations. Falcon on the left, offline PICO replay on the right. The replay keeps the wrists aligned with the forearms.</p>
 
-<p><a href="assets/featured/whole-body.mp4">▶ Watch both simulations</a> · Falcon walking on the left · Recorded PICO inputs on the right</p>
+<p>In a separate Falcon simulation study, wrist compensation and predictive collision avoidance reduced mean wrist tracking error by <strong>12.5%</strong> compared with the original Falcon controller. Error fell in <strong>114 of 120</strong> paired trials.</p>
 
-<h3>04　EffectRelay · Remembering the outcome of an action</h3>
+<h3>04　EffectRelay</h3>
 
-<p>The button must register exactly one press. I compare a full press with a shallow attempt, then check whether the robot uses that history to retry or return the block to its starting pad.</p>
+<p>The robot must press a button exactly once and return the block. I compare full presses with shallow attempts to see when the robot retries and when it moves on.</p>
 
-<p><a href="assets/featured/return.mp4"><img src="assets/featured/return.jpg" width="100%" alt="A bimanual robot presses a red button and returns a block to its original blue pad. The head and both wrist cameras show the same rollout."></a></p>
+<p><a href="https://minghe111.github.io/Minghe111/#return"><img src="assets/portfolio/return.gif" width="100%" alt="Three synchronized cameras show a simulated robot moving a block, pressing a button and returning the block to its blue pad."></a></p>
 
-<p><a href="assets/featured/return.mp4">▶ Watch the block return</a> · RMBench simulation · One recorded rollout at 2× speed</p>
+<p><a href="https://minghe111.github.io/Minghe111/#return">▶ Watch the block return · 11 s</a><br>RMBench simulation. One rollout at 2× speed in the video.</p>
 
-<h3>05　PiRepro × RMBench · Memory across manipulation tasks</h3>
+<h3>05　PiRepro × RMBench</h3>
 
-<p>Three lids hide three colored blocks. To uncover red, green and blue in order, the robot has to remember where each color was before the lids went on.</p>
+<p>Three lids hide three colored blocks. To reveal red, green and blue in order, the robot must remember where each color was before the lids went on.</p>
 
-<p><a href="assets/featured/uncover.mp4"><img src="assets/featured/uncover.jpg" width="100%" alt="The initial order is green, red, blue. A simulated robot covers the blocks and lifts the middle, left and right lids in that order."></a></p>
+<p><a href="https://minghe111.github.io/Minghe111/#uncover"><img src="assets/portfolio/uncover.gif" width="100%" alt="The blocks start in green, red, blue order. The robot covers them and lifts the middle, left and right lids in sequence."></a></p>
 
-<p>I built a closed-loop evaluation around π0.5, a library of demonstrated skills and execution feedback. Across three simulated tasks, the system completed <strong>30/30</strong> trials with history and <strong>11/30</strong> after key history was cleared. A visual rule with memory also completed <strong>30/30</strong>.</p>
+<p><a href="https://minghe111.github.io/Minghe111/#uncover">▶ Watch the reveal · 10 s</a><br>RMBench simulation at 6× speed in the video. <a href="https://github.com/Minghe111/rmbench-memory-labeling">Annotation tool</a></p>
 
-<p><a href="assets/featured/uncover.mp4">▶ Watch the reveal</a> · RMBench simulation at 6× speed · <a href="https://github.com/Minghe111/rmbench-memory-labeling">Memory annotation tool</a></p>
+<p>I built a closed-loop evaluation around π0.5, demonstrated skills and execution feedback. Across three simulated tasks, the system completed <strong>30/30 trials with history</strong> and <strong>11/30 after key history was cleared</strong>. A visual rule with memory also completed 30/30.</p>
+
+<p><em>Animated previews are shortened or sped up. Each video link opens the full clip.</em></p>
 
 <h2>Training and tools</h2>
 
