@@ -1,51 +1,62 @@
-![Minghe Li — RealMan dual-arm robot, lab workspace and bottle handling](assets/realman-lab.jpg)
+<p><a href="assets/featured/rollouts.mp4"><img src="assets/realman-lab.jpg" width="100%" alt="Minghe Li · Northeastern University, China. RealMan robot and two views of our lab. Play the robotics reel."></a></p>
 
-# Minghe Li · Robot learning and control
+<p>I'm <strong>Minghe Li</strong>, a master's student in Robotics Science and Engineering at <strong>Northeastern University, China</strong>. I work on vision–language–action models and humanoid control.</p>
 
-I study how robots use language and memory to choose their next action. **When an object moves out of view, what does the robot need to remember to finish the task?**
+<p><strong>How can a robot tell whether a button press worked once the button springs back?</strong> I study how robots use visual history and feedback to decide what to do next.</p>
 
-I'm a master's student in Robotics Science and Engineering at **Northeastern University, China**. I studied Automation at Jiangsu University of Science and Technology, where I got my start in embedded systems and motor control.
+<p><a href="assets/featured/rollouts.mp4"><strong>▶ Watch the 46-second reel</strong></a>　·　<a href="benchmark.md">Training benchmarks</a>　·　<a href="https://github.com/Minghe111?tab=repositories">Public repositories</a></p>
 
-[Explore a three-camera rollout](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/assets/rmbench-rollout.mp4) · [Inspect training benchmarks](benchmark.md) · [Trace VR tracking packets](https://github.com/Minghe111/XRoboToolkit-PC-Service-Pybind)
+<h2>Selected work</h2>
 
-## Featured project · [RMBench Memory Labeling](https://github.com/Minghe111/rmbench-memory-labeling)
+<h3>01　Streaming control for precision insertion · In progress</h3>
 
-A robot moves a block to the center of a table, presses a button and returns the block to its original mat. At the button press, the camera shows where the block is. Which mat did it come from?
+<p>A plug can look aligned while its pins are still above the socket. I built a controller that processes new camera frames while the arm moves. I test when it releases the plug and whether it correctly reports success.</p>
 
-I built a tool to trace each memory claim back to camera frames and forward to the samples used for training. Across **600 demonstrations on 12 tasks**, selecting frames around memory handoffs covered **9,058 of 9,058** text changes. Uniform sampling caught **3,136** with the same review budget.
+<p><a href="assets/featured/insertion.mp4"><img src="assets/featured/insertion.gif" width="100%" alt="A simulated PiPER arm seats a charger and opens its gripper. A synchronized close-up shows the pins entering the socket."></a></p>
 
-[Compare sampling methods](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/references/handoff-audit.md) · [Inspect a recorded handoff](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/examples/rollout-events.json)
+<p><a href="assets/featured/insertion.mp4">▶ Watch the insertion</a> · PiPER in MuJoCo · Two views of one successful attempt</p>
 
-[Run the example](https://github.com/Minghe111/rmbench-memory-labeling#try-it-locally) · [View the annotations](https://github.com/Minghe111/rmbench-memory-labeling/blob/main/examples/semantic-review.json)
+<h3>02　Language-guided manipulation on a real robot</h3>
 
-## Efficient VLM training · PiRepro and EffectRelay
+<blockquote>
+<p><em>Example instructions</em><br>“Pick up the cup and avoid the bowl.”<br>“Pick up the bowl and avoid the cup.”</p>
+</blockquote>
 
-I adapted [PocketRL’s ActGRA](https://github.com/dualverse-ai/pocketrl) to train vision–language models in two robotics projects. **PiRepro** projects gradients for 126 Gemma matrices into rank-128 subspaces. In multi-GPU training, I synchronize the compressed gradients and shard the remaining parameters with FSDP2. **EffectRelay** uses ActGRA to train a shared VLM on memory, subtask, action and spatial targets.
+<p>I worked on how a compact robot policy retrieves related instructions and uses them to choose an action. On a physical robot, our team tested whether rephrasing a request preserved the action and swapping the objects changed it. <em>Manuscript submitted.</em></p>
 
-**π0.5 VLM on one RTX 5090.** I measured the cost of learning subtask text and FAST action tokens on [RMBench](https://huggingface.co/datasets/TianxingChen/RMBench/tree/5d8ff21038fba32ea549e9eee8497aaba9aab5cf). Across three paired runs, ActGRA saved **9.50 GiB of peak allocated memory (38.0%)**. Updates took **5.0% less time on average**, including basis refreshes.
+<h3>03　MagicBot Z1 · Whole-body control and teleoperation</h3>
 
-| Optimizer | Peak memory | Mean update |
-| :--- | ---: | ---: |
-| Dense AdamW | 25.03 GiB | 447.7 ms |
-| ActGRA hybrid | 15.53 GiB | 425.4 ms |
+<p>I captained a team from Northeastern University in the pentathlon at the <strong>2026 World Humanoid Robot Games</strong>. I integrated and tested the Z1 teleoperation system on hardware, coordinating arm motion with walking and working with teammates on VR input and video feedback.</p>
 
-A separate 312-update run per optimizer measured **37.9% lower peak memory**. After learning-rate warm-up, mean update time fell from **450.7 to 428.2 ms**. Refreshes still raised P95 latency.
+<p><a href="assets/featured/whole-body.mp4"><img src="assets/featured/whole-body.jpg" width="100%" alt="Two independent Z1 simulations. Falcon tracks wrist targets while walking on the left. The right view replays recorded PICO controller input."></a></p>
 
-[Timing and held-out losses](benchmark.md) · [Recompute the results](verify_benchmark.py) · [Per-step data](assets/pi05-vlm-ce-5090-steps.csv)
+<p>In a separate MuJoCo study, wrist compensation and predictive collision avoidance reduced mean wrist tracking error by <strong>12.5%</strong> against the original Falcon controller. Error fell in <strong>114 of 120</strong> paired trials.</p>
 
-## Research and engineering
+<p><a href="assets/featured/whole-body.mp4">▶ Watch both simulations</a> · Falcon walking on the left · Recorded PICO inputs on the right</p>
 
-- **Instruction following** · I worked on semantic retrieval and action conditioning to help manipulation policies follow differently worded instructions. *Manuscript submitted.*
-- **Bimanual manipulation** · I set up a RealMan RM65-B simulation in RoboTwin with two five-finger hands and head and wrist cameras. I inspected 20 simulated grasp demonstrations to trace when contact led to a lift and when the object slipped.
-- **Closed-loop control** · I study how a robot can check the result of an action before moving on. In MuJoCo, I used a PiPER arm to test whether visual feedback could guide successive pushes toward a target.
+<h3>04　EffectRelay · Remembering the outcome of an action</h3>
 
-## Teleoperation tools
+<p>The button must register exactly one press. I compare a full press with a shallow attempt, then check whether the robot uses that history to retry or return the block to its starting pad.</p>
 
-When a robot stops following a headset, I first check whether new body packets are arriving or the client is reading a stale pose. My [Python binding changes](https://github.com/Minghe111/XRoboToolkit-PC-Service-Pybind) expose per-stream counters and timing for that check.
+<p><a href="assets/featured/return.mp4"><img src="assets/featured/return.jpg" width="100%" alt="A bimanual robot presses a red button and returns a block to its original blue pad. The head and both wrist cameras show the same rollout."></a></p>
 
-Official resources · [XRoboToolkit PC service](https://github.com/XR-Robotics/XRoboToolkit-PC-Service) · [Simulation examples](https://github.com/XR-Robotics/XRoboToolkit-Teleop-Sample-Python) · [MagicBot Z1 SDK](https://github.com/MagiclabRobotics/magicbot-z1_sdk)
+<p><a href="assets/featured/return.mp4">▶ Watch the block return</a> · RMBench simulation · One recorded rollout at 2× speed</p>
 
-## Tools I use
+<h3>05　PiRepro × RMBench · Memory across manipulation tasks</h3>
 
-**Learning** · Python, PyTorch, JAX, openpi, LoRA, ActGRA, FSDP2<br>
-**Simulation and data** · MuJoCo, SAPIEN, RoboTwin, LIBERO, HDF5
+<p>Three lids hide three colored blocks. To uncover red, green and blue in order, the robot has to remember where each color was before the lids went on.</p>
+
+<p><a href="assets/featured/uncover.mp4"><img src="assets/featured/uncover.jpg" width="100%" alt="The initial order is green, red, blue. A simulated robot covers the blocks and lifts the middle, left and right lids in that order."></a></p>
+
+<p>I built a closed-loop evaluation around π0.5, a library of demonstrated skills and execution feedback. Across three simulated tasks, the system completed <strong>30/30</strong> trials with history and <strong>11/30</strong> after key history was cleared. A visual rule with memory also completed <strong>30/30</strong>.</p>
+
+<p><a href="assets/featured/uncover.mp4">▶ Watch the reveal</a> · RMBench simulation at 6× speed · <a href="https://github.com/Minghe111/rmbench-memory-labeling">Memory annotation tool</a></p>
+
+<h2>Training and tools</h2>
+
+<p>I adapted <a href="https://github.com/dualverse-ai/pocketrl">PocketRL’s ActGRA</a> for vision–language training in PiRepro and EffectRelay. In three paired π0.5 runs on one RTX 5090, peak allocated memory fell from <strong>25.03 to 15.53 GiB</strong> while training on subtask text and FAST action tokens.</p>
+
+<p><a href="benchmark.md">Benchmark and held-out losses</a> · <a href="verify_benchmark.py">Reproduce the analysis</a> · <a href="https://github.com/Minghe111/XRoboToolkit-PC-Service-Pybind">VR tracking diagnostics</a></p>
+
+<p><strong>Learning</strong>　PyTorch · JAX · openpi · FSDP2<br>
+<strong>Robotics</strong>　MuJoCo · SAPIEN · RoboTwin · ROS 2</p>
