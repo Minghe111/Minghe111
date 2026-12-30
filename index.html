@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f9f6">
+<meta name="description" content="Minghe Li’s lab recordings and simulation rollouts in robot learning and humanoid control.">
+<title>Robotics in motion · Minghe Li</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#10242b;--paper:#f8f9f6;--muted:#4e6369;--line:#d5dedb;--teal:#016957;--mint:#71efd0;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;margin:0}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header,footer,.identity,.links,.heading,.row,.time,.play,.deckTitle,.chapter,.sub,.credit{display:flex;align-items:center}
+header,footer,.heading,.deckTitle,.sub{justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+header a:hover,footer a:hover,.sub a:hover{text-decoration:underline;text-underline-offset:4px}
+.identity{gap:11px;font-size:19px;font-weight:700;letter-spacing:-.6px}
+.identity svg{width:36px;height:36px}
+.links{gap:26px;font-size:14px;font-weight:600}
+h1,h2,p{margin:0}
+.heading{padding:42px 0 30px;gap:20px;align-items:end}
+h1{font-size:clamp(40px,5.3vw,72px);line-height:1.08;letter-spacing:-.059em;font-weight:680}
+h1 span{color:var(--teal)}
+.heading p{color:var(--muted);margin:10px 0 0;font-size:17px}
+.credit,.kicker,.deckTitle,.time,.chapter small{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.credit{gap:9px;margin-bottom:4px;color:var(--teal)}
+.credit:before{content:"";height:2px;width:29px;background:currentColor}
+.layout{display:grid;grid-template-columns:minmax(0,2.23fr) minmax(304px,1fr);gap:clamp(22px,3vw,44px)}
+.stage{min-width:0;scroll-margin-top:12px}
+.screen{background:#081922;position:relative;aspect-ratio:16/7;border-radius:14px;overflow:hidden;isolation:isolate}
+video,.cover{display:block;width:100%;height:100%;position:absolute;inset:0}
+video{object-fit:contain}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0;text-align:left}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #0785bd;outline-offset:3px}
+.cover:focus-visible{outline-offset:-5px}
+.cover{background:#071821;overflow:hidden}
+[hidden]{display:none!important}
+.montage{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.lab,.humanoid,.arm,.thumb{background-position:center;background-repeat:no-repeat;background-size:cover}
+.lab{grid-row:span 2;background-image:url(assets/realman-lab.jpg);background-position:59% center;background-size:auto 100%}
+.humanoid{background-image:url(assets/featured/whole-body.jpg);background-position:center bottom;background-size:100% auto}
+.arm{background-image:url(assets/portfolio/insertion.jpg);background-position:center bottom;background-size:100% auto}
+.still{width:100%;height:100%;object-fit:contain}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04151d88,transparent 39%)}
+.play{border-radius:50%;background:var(--mint);color:#10242b;position:absolute;left:50%;top:50%;width:clamp(52px,6vw,78px);aspect-ratio:1;transform:translate(-50%,-50%);box-shadow:0 3px 20px #03192544;justify-content:center;transition:background .18s;z-index:1}
+.play svg{width:43%;margin-left:5%}
+.cover:hover .play{background:white}
+.time{position:absolute;right:16px;bottom:14px;font-size:13px;letter-spacing:.04em;background:#071a22d9;color:white;padding:3px 8px;border-radius:5px;z-index:2}
+.sub{margin:22px 0 6px;gap:10px}
+.kicker{color:var(--teal)}
+.sub a{font-size:13px;color:var(--muted);white-space:nowrap}
+h2{font-size:clamp(25px,2.6vw,36px);letter-spacing:-.04em;line-height:1.18}
+#desc{margin:11px 0;color:var(--muted);font-size:17px;line-height:1.6;max-width:67ch}
+.deckTitle{color:var(--muted);padding:0 2px 12px;border-bottom:1px solid var(--line)}
+.row{display:flex;position:relative;gap:13px;min-height:85px;padding:13px 10px;border-bottom:1px solid var(--line);transition:background .15s}
+.row[aria-current]{background:#def3ea;box-shadow:inset 3px 0 var(--teal)}
+.row:hover,.chapter:hover{background:#e7efeb}
+.thumb{display:block;flex:0 0 29%;aspect-ratio:1.62;border-radius:5px;background-color:#0b1c24}
+.title{display:block;font-size:16px;font-weight:650;line-height:1.25;letter-spacing:-.025em}
+.meta{color:var(--muted);font-size:13px;display:block;line-height:1.35;margin-top:5px}
+.row[aria-current] .title{color:var(--teal)}
+#chapters{margin-top:23px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.chapter{flex-direction:column;align-items:start;gap:5px;font-size:14px;font-weight:600;line-height:1.3;padding:13px 6px;border-top:2px solid transparent}
+.chapter small{letter-spacing:.02em;color:var(--teal)}
+.chapter[aria-current]{border-color:var(--teal);background:#e6f5ef}
+#error{padding:10px;color:#8a340c}
+footer{border-top:1px solid var(--line);margin-top:42px;padding:18px 0 32px;color:var(--muted);font-size:13px;gap:14px}
+footer a{color:var(--teal);font-weight:600}
+@media(max-width:960px){.credit{display:none}.row{gap:9px;min-height:75px;padding:11px 8px}.title{font-size:15px}.chapter{font-size:13px}.layout{grid-template-columns:minmax(0,1.9fr) minmax(262px,1fr)}}
+@media(max-width:780px){header,main,footer{width:min(92%,650px)}header{height:64px}.heading{padding:25px 0 21px}.heading p,#desc{font-size:15px}.layout{display:block}aside{margin-top:28px}.links{gap:15px;font-size:13px}.identity{font-size:17px;gap:7px}.identity svg{width:29px}.screen{border-radius:9px}.sub{margin-top:16px}.time{bottom:9px;right:10px;font-size:11px}.thumb{flex:0 0 92px}.row{gap:14px}.title{font-size:16px}footer{flex-wrap:wrap;margin-top:26px}.kicker{font-size:11px}#chapters{margin-top:16px;grid-template-columns:repeat(3,1fr)}.chapter{padding:9px 5px;gap:1px}.montage{gap:2px}}
+@media(max-width:500px){.links a:first-child{display:none}h1{font-size:clamp(29px,9.1vw,44px)}.heading p{margin-top:7px}.sub a{font-size:12px}.sub{gap:6px}.chapter{font-size:12px}.chapter small{font-size:11px}.meta{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="identity" href="https://github.com/Minghe111"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#10242b"/><path d="M7 29 13 12 20 24 27 12 33 29" stroke="#71efd0" stroke-width="3.3" stroke-linejoin="round"/><circle cx="27" cy="12" r="3.5" fill="white"/></svg>Minghe Li</a>
+<nav class="links"><a href="https://github.com/Minghe111/Minghe111/blob/main/benchmark.md">Benchmarks ↗</a><a href="https://github.com/Minghe111">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="heading"><div><h1>Robotics in motion<span>.</span></h1><p>Lab recordings and simulation rollouts in manipulation and humanoid control.</p></div><span class="credit">Northeastern University, China</span></div>
+<div class="layout">
+<section class="stage" aria-labelledby="clipTitle">
+<div class="screen">
+<video controls playsinline muted preload="metadata" aria-describedby="desc" src="assets/featured/rollouts.mp4" poster="assets/realman-lab.jpg">Your browser does not support HTML video.</video>
+<button class="cover" hidden aria-label="Play the robotics reel">
+<span class="montage"><span class="lab"></span><span class="humanoid"></span><span class="arm"></span></span>
+<img class="still" hidden alt="">
+<span class="play"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M7 4q0-2 2-1l20 12q2 1 0 2L9 29q-2 1-2-1Z"/></svg></span>
+<span class="time">0:46</span>
+</button>
+</div>
+<p id="error" role="alert" hidden></p>
+<div class="sub"><span class="kicker">Lab &amp; simulation</span><a id="download" href="assets/featured/rollouts.mp4" download>Download MP4 ↓</a></div>
+<div aria-live="polite"><h2 id="clipTitle">Robotics reel</h2><p id="desc">A lab recording with RealMan, followed by four simulation clips. The videos have no audio.</p></div>
+<nav id="chapters" aria-label="Jump to a scene in the reel"></nav>
+</section>
+<aside aria-label="Video playlist">
+<div class="deckTitle"><span>Video library</span><span>05 films</span></div>
+<nav id="list" aria-label="Select a video"></nav>
+<noscript><a href="assets/featured/insertion.mp4">Insertion</a> · <a href="assets/featured/whole-body.mp4">Z1</a> · <a href="assets/featured/return.mp4">Block return</a> · <a href="assets/featured/uncover.mp4">Color recall</a></noscript>
+</aside>
+</div>
+</main>
+<footer><span>Minghe Li · Robotics Science and Engineering</span><a href="https://github.com/Minghe111/Minghe111/blob/main/benchmark.md">Training benchmarks ↗</a></footer>
+<script>
+const films=[
+ ['rollouts','Robotics reel','Lab & simulation','0:46','From the lab to simulation','The reel opens with a RealMan robot handling a bottle in the lab. Four simulations follow, from inserting a charger to recalling the order of hidden blocks. Select a scene below to jump to it.','assets/realman-lab.jpg','280% auto','59% 50%'],
+ ['insertion','Charger insertion','PiPER · MuJoCo','0:10','When should the gripper let go?','Watch the pins in the right view. The gripper opens after the charger seats in the socket. Both cameras show the same successful attempt. This work is in progress.','assets/portfolio/insertion.jpg','162% auto','99% 90%'],
+ ['whole-body','Whole-body control','MagicBot Z1 · MuJoCo','0:10','Walking and arm raises','These are separate simulations. On the left, Falcon tracks wrist targets while walking. On the right, Z1 raises its arms forward and out to the sides. An offline solver uses recorded PICO positions and limits wrist bending. In a separate set of 120 paired simulation trials, our changes to Falcon reduced mean wrist tracking error by 12.5%.','assets/featured/whole-body.jpg','185% auto','0% 85%'],
+ ['return','Button press and return','EffectRelay · RMBench','0:11','One press, then back to the pad','The left gripper presses the button as the right gripper moves the red block. Watch the button spring back and the block return to its original blue pad. The three camera views show one simulation at 2× speed.','assets/featured/return.jpg','206% auto','50% 74%'],
+ ['uncover','Hidden blocks','PiRepro × RMBench','0:10','Remembering three hidden colors','The blocks start in green, red, blue order. To reveal red first, the robot lifts the middle lid, then the left and right lids. This simulation plays at 6× speed. Across three tasks, 30 of 30 trials succeeded with history and 11 of 30 after key history was cleared. A visual rule with memory also succeeded in 30 of 30 trials.','assets/featured/uncover.jpg','202% auto','50% 82%']
+];
+const scenes=[[0,'RealMan'],[5.92,'Insertion'],[15.48,'Z1 control'],[25.44,'Button press'],[36.32,'Color recall']];
+const q=s=>document.querySelector(s), v=q('video'),cover=q('.cover'),chap=q('#chapters'),errorBox=q('#error');
+let current='',generation=0;
+function mark(el,active){if(active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')}
+function updateScene(){
+ if(current!=='rollouts')return;
+ const time=v.currentTime;
+ scenes.forEach(([at],i)=>mark(chap.children[i],time>=at-.001 && (!scenes[i+1] || time<scenes[i+1][0]-.001)));
+}
+function playAt(t){
+ const ticket=generation;
+ cover.hidden=true;errorBox.hidden=true;
+ if(v.error)v.load();
+ if(t!=null)v.currentTime=t;
+ v.play().catch(e=>{if(ticket===generation && e.name!=='AbortError')errorBox.textContent='Use the video controls to play, or download the MP4 below.',errorBox.hidden=false});
+}
+function selectFilm(start=false){
+ const [id,title,meta,duration,heading,desc,poster]=films.find(f=>f[0]===location.hash.slice(1))||films[0];
+ if(id!==current){
+  current=id;generation++;v.pause();errorBox.hidden=true;
+  const src='assets/featured/'+id+'.mp4';
+  v.poster=poster;
+  if(v.getAttribute('src')!==src)v.src=src;
+  v.setAttribute('aria-label',title+' (silent video)');
+  q('#download').href=src;
+  q('.kicker').textContent=meta;q('#clipTitle').textContent=heading;q('#desc').textContent=desc;
+  document.title=title+' · Minghe Li';
+  q('.time').textContent=duration;cover.setAttribute('aria-label','Play '+title);
+  q('.montage').hidden=id!=='rollouts';q('.still').hidden=id==='rollouts';q('.still').src=poster;
+  cover.hidden=false;chap.hidden=id!=='rollouts';
+  [...q('#list').children].forEach((a,i)=>mark(a,films[i][0]===id));
+  updateScene();
+ }
+ if(start){playAt(0);if(matchMedia('(max-width:780px)').matches)q('.stage').scrollIntoView({block:'start'})}
+}
+films.forEach(([id,title,meta,duration,heading,desc,poster,size,pos])=>{
+ const a=document.createElement('a');a.href='#'+id;a.className='row';
+ a.innerHTML='<span class="thumb"></span><span><span class="title"></span><span class="meta"></span></span>';
+ a.querySelector('.title').textContent=title;
+ a.querySelector('.meta').textContent=meta+' · '+duration;
+ Object.assign(a.querySelector('.thumb').style,{backgroundImage:'url('+poster+')',backgroundSize:size,backgroundPosition:pos});
+ a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+  e.preventDefault();
+  if(location.hash!==a.hash)location.hash=id;
+  selectFilm(true);
+ });
+ q('#list').append(a);
+});
+scenes.forEach(([at,name])=>{
+ const btn=document.createElement('button');btn.className='chapter';
+ const time=document.createElement('small');time.textContent='0:'+String(Math.round(at)).padStart(2,'0');
+ btn.append(time,name);btn.addEventListener('click',()=>{playAt(at);updateScene()});chap.append(btn);
+});
+cover.addEventListener('click',()=>playAt(0));
+v.addEventListener('timeupdate',updateScene);
+v.addEventListener('playing',()=>{cover.hidden=true;errorBox.hidden=true});
+v.addEventListener('error',()=>{cover.hidden=true;errorBox.hidden=false;errorBox.textContent='Video unavailable. Try the MP4 link below.'});
+window.addEventListener('hashchange',()=>selectFilm());
+selectFilm();
+</script>
+</body>
+</html>
