@@ -25,15 +25,19 @@
 
 <p>On a real robot, our team tested whether a policy follows a rephrased request and switches targets when the objects trade roles. I worked on how the policy uses related instructions to choose an action. <em>Manuscript submitted.</em></p>
 
-<h3>03　MagicBot Z1</h3>
+<h3>03　MagicBot Z1 · VR teleoperation</h3>
 
-<p>I captained Northeastern University’s pentathlon team at the <strong>2026 World Humanoid Robot Games</strong>. I integrated and tested teleoperation on the Z1, coordinating walking and arm motion with VR input and video feedback.</p>
+<p>I captained Northeastern University’s pentathlon team at the <strong>2026 World Humanoid Robot Games</strong>. I integrated and tested the Z1’s VR controls and video feedback for walking and arm movements.</p>
 
-<p><a href="https://minghe111.github.io/Minghe111/#whole-body"><img src="assets/portfolio/whole-body.gif" width="100%" alt="Two separate MuJoCo runs show Falcon walking and wrist tracking on the left and offline arm raises from recorded PICO positions on the right."></a></p>
+<p><a href="https://minghe111.github.io/Minghe111/#whole-body"><img src="assets/portfolio/whole-body.gif?v=z1vr" width="100%" alt="An operator wearing a VR headset guides the tethered MagicBot Z1 as it releases a pink block and nudges it into position on a puzzle board."></a></p>
 
-<p><a href="https://minghe111.github.io/Minghe111/#whole-body">▶ Watch both runs · 10 s</a><br>Separate simulations. Falcon on the left, offline PICO replay on the right. The replay keeps the wrists aligned with the forearms.</p>
+<p><a href="https://minghe111.github.io/Minghe111/#whole-body">▶ Watch Z1 teleoperation · 29 s</a><br>Watch the operator’s hand and the robot’s wrist, then follow the fingertips as they adjust the pink block. The preview runs at 1.8× speed. The video shows selected moments at normal speed.</p>
 
-<p>In a separate Falcon simulation study, wrist compensation and predictive collision avoidance reduced mean wrist tracking error by <strong>12.5%</strong> compared with the original Falcon controller. Error fell in <strong>114 of 120</strong> paired trials.</p>
+<h4>Falcon · Wrist tracking in MuJoCo</h4>
+
+<p>How closely can the wrists follow a target while the robot walks? With wrist compensation and predictive collision avoidance, mean tracking error fell by <strong>12.5%</strong>, from 24.38 mm with the original controller to 21.35 mm. Error decreased in <strong>114 of 120</strong> paired simulation trials.</p>
+
+<p><a href="https://minghe111.github.io/Minghe111/#falcon">▶ Watch the Falcon simulation and comparison · 10 s</a></p>
 
 <h3>04　EffectRelay</h3>
 

@@ -30,6 +30,7 @@ h1 span{color:var(--teal)}
 .layout{display:grid;grid-template-columns:minmax(0,2.23fr) minmax(304px,1fr);gap:clamp(22px,3vw,44px)}
 .stage{min-width:0;scroll-margin-top:12px}
 .screen{background:#081922;position:relative;aspect-ratio:16/7;border-radius:14px;overflow:hidden;isolation:isolate}
+.screen.hardware{aspect-ratio:8/5}
 video,.cover{display:block;width:100%;height:100%;position:absolute;inset:0}
 video{object-fit:contain}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0;text-align:left}
@@ -40,7 +41,7 @@ button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #0785
 .montage{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
 .lab,.humanoid,.arm,.thumb{background-position:center;background-repeat:no-repeat;background-size:cover}
 .lab{grid-row:span 2;background-image:url(assets/realman-lab.jpg);background-position:59% center;background-size:auto 100%}
-.humanoid{background-image:url(assets/featured/whole-body.jpg);background-position:center bottom;background-size:100% auto}
+.humanoid{background-image:url(assets/featured/whole-body.jpg?v=z1vr);background-position:50% 44%;background-size:cover}
 .arm{background-image:url(assets/portfolio/insertion.jpg);background-position:center bottom;background-size:100% auto}
 .still{width:100%;height:100%;object-fit:contain}
 .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04151d88,transparent 39%)}
@@ -84,7 +85,7 @@ footer a{color:var(--teal);font-weight:600}
 <div class="layout">
 <section class="stage" aria-labelledby="clipTitle">
 <div class="screen">
-<video controls playsinline muted preload="metadata" aria-describedby="desc" src="assets/featured/rollouts.mp4" poster="assets/realman-lab.jpg">Your browser does not support HTML video.</video>
+<video controls playsinline muted preload="metadata" aria-describedby="desc" src="assets/featured/rollouts.mp4?v=z1vr" poster="assets/realman-lab.jpg">Your browser does not support HTML video.</video>
 <button class="cover" hidden aria-label="Play the robotics reel">
 <span class="montage"><span class="lab"></span><span class="humanoid"></span><span class="arm"></span></span>
 <img class="still" hidden alt="">
@@ -93,27 +94,28 @@ footer a{color:var(--teal);font-weight:600}
 </button>
 </div>
 <p id="error" role="alert" hidden></p>
-<div class="sub"><span class="kicker">Lab &amp; simulation</span><a id="download" href="assets/featured/rollouts.mp4" download>Download MP4 ↓</a></div>
-<div aria-live="polite"><h2 id="clipTitle">Robotics reel</h2><p id="desc">A lab recording with RealMan, followed by four simulation clips. The videos have no audio.</p></div>
+<div class="sub"><span class="kicker">Lab &amp; simulation</span><a id="download" href="assets/featured/rollouts.mp4?v=z1vr" download>Download MP4 ↓</a></div>
+<div aria-live="polite"><h2 id="clipTitle">Robotics reel</h2><p id="desc">RealMan and MagicBot Z1 lab footage, plus three simulations. All videos are silent.</p></div>
 <nav id="chapters" aria-label="Jump to a scene in the reel"></nav>
 </section>
 <aside aria-label="Video playlist">
-<div class="deckTitle"><span>Video library</span><span>05 films</span></div>
+<div class="deckTitle"><span>Video library</span><span>06 films</span></div>
 <nav id="list" aria-label="Select a video"></nav>
-<noscript><a href="assets/featured/insertion.mp4">Insertion</a> · <a href="assets/featured/whole-body.mp4">Z1</a> · <a href="assets/featured/return.mp4">Block return</a> · <a href="assets/featured/uncover.mp4">Color recall</a></noscript>
+<noscript><a href="assets/featured/insertion.mp4">Insertion</a> · <a href="assets/featured/whole-body.mp4?v=z1vr">Z1 teleoperation</a> · <a href="assets/featured/falcon.mp4">Falcon simulation</a> · <a href="assets/featured/return.mp4">Block return</a> · <a href="assets/featured/uncover.mp4">Color recall</a></noscript>
 </aside>
 </div>
 </main>
 <footer><span>Minghe Li · Robotics Science and Engineering</span><a href="https://github.com/Minghe111/Minghe111/blob/main/benchmark.md">Training benchmarks ↗</a></footer>
 <script>
 const films=[
- ['rollouts','Robotics reel','Lab & simulation','0:46','From the lab to simulation','The reel opens with a RealMan robot handling a bottle in the lab. Four simulations follow, from inserting a charger to recalling the order of hidden blocks. Select a scene below to jump to it.','assets/realman-lab.jpg','280% auto','59% 50%'],
+ ['rollouts','Robotics reel','Lab & simulation','0:46','Robot manipulation and control','See RealMan handle a bottle and an operator guide MagicBot Z1 with VR controllers. The other three scenes show simulated charger insertion, button pressing and color recall.','assets/realman-lab.jpg','280% auto','59% 50%'],
  ['insertion','Charger insertion','PiPER · MuJoCo','0:10','When should the gripper let go?','Watch the pins in the right view. The gripper opens after the charger seats in the socket. Both cameras show the same successful attempt. This work is in progress.','assets/portfolio/insertion.jpg','162% auto','99% 90%'],
- ['whole-body','Whole-body control','MagicBot Z1 · MuJoCo','0:10','Walking and arm raises','These are separate simulations. On the left, Falcon tracks wrist targets while walking. On the right, Z1 raises its arms forward and out to the sides. An offline solver uses recorded PICO positions and limits wrist bending. In a separate set of 120 paired simulation trials, our changes to Falcon reduced mean wrist tracking error by 12.5%.','assets/featured/whole-body.jpg','185% auto','0% 85%'],
+ ['whole-body','VR teleoperation','MagicBot Z1 · Hardware','0:29','Placing a block with VR controllers','Watch the operator and the Z1 together, then follow the robot’s fingers as they release the pink block and adjust its position on the board. These excerpts from a tethered hardware test play at normal speed.','assets/featured/whole-body.jpg?v=z1vr','111% auto','50% 92%'],
+ ['falcon','Falcon wrist tracking','MagicBot Z1 · MuJoCo','0:10','Tracking wrist targets while walking','The video shows a simulated walk. The chart summarizes 60 motions at two speeds. With the same policy weights, wrist compensation and predictive collision avoidance reduced mean wrist error relative to the waist from 24.38 to 21.35 mm. Error fell in 114 of 120 paired trials. The arms did 8.1% more mechanical work on average.','assets/featured/falcon.jpg','200% auto','0% 87%'],
  ['return','Button press and return','EffectRelay · RMBench','0:11','One press, then back to the pad','The left gripper presses the button as the right gripper moves the red block. Watch the button spring back and the block return to its original blue pad. The three camera views show one simulation at 2× speed.','assets/featured/return.jpg','206% auto','50% 74%'],
  ['uncover','Hidden blocks','PiRepro × RMBench','0:10','Remembering three hidden colors','The blocks start in green, red, blue order. To reveal red first, the robot lifts the middle lid, then the left and right lids. This simulation plays at 6× speed. Across three tasks, 30 of 30 trials succeeded with history and 11 of 30 after key history was cleared. A visual rule with memory also succeeded in 30 of 30 trials.','assets/featured/uncover.jpg','202% auto','50% 82%']
 ];
-const scenes=[[0,'RealMan'],[5.92,'Insertion'],[15.48,'Z1 control'],[25.44,'Button press'],[36.32,'Color recall']];
+const scenes=[[0,'RealMan'],[5.92,'Insertion'],[15.48,'Z1 VR'],[25.44,'Button press'],[36.32,'Color recall']];
 const q=s=>document.querySelector(s), v=q('video'),cover=q('.cover'),chap=q('#chapters'),errorBox=q('#error');
 let current='',generation=0;
 function mark(el,active){if(active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')}
@@ -133,7 +135,9 @@ function selectFilm(start=false){
  const [id,title,meta,duration,heading,desc,poster]=films.find(f=>f[0]===location.hash.slice(1))||films[0];
  if(id!==current){
   current=id;generation++;v.pause();errorBox.hidden=true;
-  const src='assets/featured/'+id+'.mp4';
+  q('.screen').classList.toggle('hardware',id==='whole-body');
+  const version=(id==='whole-body'||id==='rollouts')?'?v=z1vr':'';
+  const src='assets/featured/'+id+'.mp4'+version;
   v.poster=poster;
   if(v.getAttribute('src')!==src)v.src=src;
   v.setAttribute('aria-label',title+' (silent video)');
